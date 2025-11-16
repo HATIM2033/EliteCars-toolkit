@@ -1,0 +1,544 @@
+/* Global */
+*{box-sizing:border-box}
+body{ margin:0; font-family: 'Poppins', Arial, sans-serif; background:#fff; color:#111; }
+.app-root{ display:flex; flex-direction:column; min-height:100vh; }
+
+/* container */
+.container{ width:100%; max-width:1100px; margin:0 auto; padding:20px; }
+
+/* Header */
+.header{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 18px; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,0.08);
+}
+.logo-area{ display:flex; align-items:center; gap:10px; cursor:pointer; }
+.logo-area img{ width:68px; height:auto; }
+.brand-name{ font-weight:700; letter-spacing:1px; }
+.nav a{ margin:0 10px; text-decoration:none; color:#111; font-weight:500; }
+.nav a:hover{ color:#ff9800; }
+
+/* Hero */
+.hero{
+  height:360px; border-radius:6px; background-size:cover; background-position:center;
+  display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;
+}
+.hero-overlay{
+  background: rgba(0,0,0,0.35);
+  padding:18px 28px; border-radius:8px; color:#fff; text-align:center;
+}
+.hero-overlay h2{ margin:0; font-size:28px; }
+
+/* Search bar style under hero */
+.search-bar{
+  background:#fff; border-radius:26px; padding:16px; margin-top:-40px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.12); width:90%; margin-left:auto; margin-right:auto;
+  display:flex; flex-direction:column; gap:12px; align-items:center;
+}
+.filters{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+.filters button{
+  background:#efefef; border:0; padding:10px 18px; border-radius:20px; cursor:pointer; font-weight:600;
+}
+.search-btn{
+  background:#ff9800; color:#fff; border:0; padding:12px 28px; border-radius:22px; font-weight:700; cursor:pointer;
+}
+
+/* Newsletter */
+.newsletter{
+  background:#ff9800; color:#fff; text-align:center; padding:28px 20px; margin-top:18px; border-radius:6px;
+}
+.newsletter h3{ margin:0 0 6px 0; font-size:20px; }
+.newsletter p{ margin:0 0 12px 0; opacity:0.95; }
+.newsletter-input{ display:flex; justify-content:center; gap:8px; }
+.newsletter input{ padding:10px 14px; border-radius:20px; border:2px solid rgba(255,255,255,0.25); width:260px; outline:none; }
+.newsletter button{ background:#fff; color:#ff9800; padding:10px 18px; border-radius:20px; border:0; font-weight:700; }
+
+/* Footer */
+.footer{ background:#555; color:#fff; padding:26px 18px; margin-top:20px; border-radius:6px; }
+.footer-top{ display:flex; gap:20px; justify-content:space-between; flex-wrap:wrap; align-items:flex-start; }
+.footer-logo img{ width:90px; display:block; margin-bottom:8px; }
+.footer-location iframe{ width:260px; height:150px; border:0; border-radius:8px; }
+
+/* Cars list & cards (simple) */
+.cars-list{ display:flex; flex-direction:column; gap:17px; margin-top:12px; }
+.car-card{ display:flex; gap:14px; padding:12px; border-radius:12px; background:#898989; align-items:center; box-shadow:0 6px 18px rgba(0,0,0,0.08); }
+.car-card img{ width:100%; height:100%; object-fit:cover; border-radius:8px; }
+.car-info h3{ margin:0 0 6px 0; }
+.view-btn{ background:#ffb200; color:#000; border:0; padding:8px 14px; border-radius:18px; cursor:pointer; font-weight:600; }
+
+/* Details page */
+.page.details{ display:flex; gap:20px; margin-top:10px; }
+.details-left img{ width:100%; max-width:560px; border-radius:8px; }
+.appointment-form, .sell-form{ background:#fff; padding:14px; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,0.06); }
+
+
+
+
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: #fff;
+}
+
+.App {
+  overflow-x: hidden;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  padding: 10px 40px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+.logo {
+  width: 60px;
+}
+.brand-name {
+  font-weight: bold;
+  margin-left: 8px;
+}
+.nav a {
+  margin: 0 12px;
+  color: #000;
+  text-decoration: none;
+  font-weight: 500;
+}
+.nav a:hover {
+  color: #ff9800;
+}
+
+/* Hero */
+.hero {
+  height: 480px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+.hero-overlay {
+  position: absolute;
+  bottom: 40%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 15px 40px;
+  border-radius: 10px;
+}
+
+/* Search Bar Positioned Over Hero */
+/* --- SearchBar (place over hero) --- */
+.search-over-hero {
+  position: relative;
+  top: -80px;              /* raise the bar a bit more over hero */
+  display: flex;
+  justify-content: center;
+  pointer-events: none;    /* so hero overlay clicks don't conflict; inner buttons will re-enable */
+}
+
+/* container that actually holds the interactive elements */
+.search-bar {
+  pointer-events: auto;    /* enable clicks inside */
+  background: #ffffff;     /* white background */
+  border-radius: 34px;     /* big rounded pill */
+  padding: 22px 26px;      /* more vertical space */
+  width: 92%;              /* make it wider (change to 95% if you want even wider) */
+  max-width: 980px;        /* limit on very large screens */
+  box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  margin: 0 auto;
+}
+
+/* filters row (small rounded grey pills) */
+.search-bar .filters {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: 100%;
+}
+.search-bar .filters button {
+  background: #efefef;     /* light grey pill */
+  border: none;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: inset 0 -2px 0 rgba(0,0,0,0.03);
+}
+
+/* big orange search button full width inside the white bar */
+.search-bar .search-btn {
+  width: 100%;
+  max-width: 860px;        /* keep comfortable limits */
+  background: #ff9800;     /* orange like screenshot */
+  color: #fff;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 26px;
+  font-weight: 800;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(255,153,0,0.25);
+}
+
+/* make it responsive on mobile */
+@media (max-width: 640px) {
+  .search-over-hero { top: -60px; }
+  .search-bar { width: 95%; padding:16px; border-radius:22px; }
+  .search-bar .filters button { padding:8px 12px; font-size:13px; }
+  .search-bar .search-btn { padding:10px; font-size:15px; }
+}
+
+/* Newsletter */
+.newsletter {
+  background: #ff9800;
+  text-align: center;
+  color: #fff;
+  padding: 30px;
+}
+.newsletter-input {
+  margin-top: 10px;
+}
+.newsletter input {
+  padding: 8px;
+  border-radius: 20px;
+  border: none;
+  width: 220px;
+  margin-right: 5px;
+}
+.newsletter button {
+  background: #fff;
+  color: #ff9800;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 20px;
+  font-weight: bold;
+}
+
+/* Footer */
+.footer {
+  background: #4a4a4a;
+  color: #fff;
+  padding: 30px 50px;
+}
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.footer-logo img {
+  width: 80px;
+}
+.footer-location iframe {
+  width: 250px;
+  height: 150px;
+  border: none;
+  border-radius: 10px;
+}
+
+
+
+
+/* ====== Sell Form Container ====== */
+.sell-form {
+  max-width: 850px;
+  margin: 40px auto;
+  background: #898989;
+  padding: 35px 40px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 20px rgba(0,0,0,0.12);
+  font-family: system-ui, sans-serif;
+}
+
+/* ====== Title ====== */
+.sell-form h3 {
+  font-size: 26px;
+  margin-bottom: 25px;
+  font-weight: 600;
+  color: #d38700; /* Orange similar to screenshot */
+}
+
+/* ====== Grid Layout ====== */
+.sell-form label {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #444;
+}
+
+.sell-form input {
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1.5px solid #ddd;
+  background: #f8f8f8;
+  transition: 0.2s ease;
+  font-size: 14px;
+}
+
+.sell-form input:focus {
+  border-color: #1d8dff;
+  background: #fff;
+  outline: none;
+}
+
+/* Grid similar to screenshot */
+.sell-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px 28px;
+}
+
+.sell-form h3 {
+  grid-column: span 2;
+}
+
+/* Images input (still text but styled like others) */
+.sell-form label:last-of-type {
+  grid-column: span 2;
+}
+
+/* ====== Submit Button ====== */
+.sell-form button {
+  grid-column: span 2;
+  width: 220px;
+  padding: 14px 0;
+  background: #1d8dff;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 10px auto 0 auto;
+  transition: 0.25s ease;
+}
+
+.sell-form button:hover {
+  background: #0a72d4;
+}
+
+
+/* ===== Page Background ===== */
+.page.favorites {
+  background: #d9d9d9;      /* نفس الخلفية الرمادية في الصورة */
+  min-height: 100vh;
+  padding: 30px 0;
+}
+
+/* ===== Page Title ===== */
+.page.favorites h2 {
+  text-align: center;
+  color: #ffffff;
+  margin-bottom: 25px;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+/* ===== Favorite Card (outer yellow) ===== */
+.favorite-card {
+  background: #ffdd63;      /* الأصفر نفس اللي فالصورة */
+  padding: 12px;
+  border-radius: 18px;
+  max-width: 900px;
+  margin: 0 auto 20px auto;
+}
+
+/* ===== Inner white container ===== */
+.favorite-inner {
+  background: #ffffff;
+  display: flex;
+  gap: 18px;
+  padding: 14px;
+  border-radius: 14px;
+  align-items: center;
+}
+
+/* ===== Car Image ===== */
+.favorite-inner img {
+  width: 200px;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+/* ===== Car Info ===== */
+.car-info h4 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+}
+
+.car-meta {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 6px 0 12px 0;
+  color: #555;
+  font-size: 15px;
+}
+
+/* ===== Price (green like screenshot) ===== */
+.car-price {
+  color: #2b9b3a;
+  font-weight: 700;
+}
+
+/* ===== Favorite Heart ===== */
+.fav-heart {
+  font-size: 22px;
+  cursor: pointer;
+  color: #666;
+}
+
+/* ===== "View Details" Button ===== */
+.btn-details {
+  background: #f4a51c;  /* الأصفر البرتقالي */
+  border: none;
+  padding: 10px 22px;
+  border-radius: 22px;
+  cursor: pointer;
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  transition: 0.2s ease;
+}
+
+.btn-details:hover {
+  background: #d78d14;
+}
+
+/* ===== Remove button (grey) ===== */
+.btn-remove {
+  background: #dddddd;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  color: #333;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+
+/* Overlay background */
+.appointment-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+/* Main container */
+.appointment-container {
+  position: relative;
+  display: flex;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  width: 85%;
+  max-width: 900px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Left image */
+.appointment-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.appointment-image {
+  flex: 1;
+}
+
+/* Form */
+.appointment-form {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-radius: 0 12px 12px 0;
+}
+
+.appointment-form h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.appointment-form p {
+  font-size: 14px;
+  color: #444;
+  margin-bottom: 10px;
+}
+
+.appointment-form input,
+.appointment-form select,
+.appointment-form textarea {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 25px;
+  font-size: 14px;
+  outline: none;
+  width: 100%;
+}
+
+.appointment-form textarea {
+  height: 70px;
+  resize: none;
+}
+
+/* Checkbox and send button */
+.form-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.send-btn {
+  background: #2196f3;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 25px;
+  font-size: 15px;
+  cursor: pointer;
+  align-self: center;
+}
+
+.send-btn:hover {
+  background: #1976d2;
+}
+
+/* Close button */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+

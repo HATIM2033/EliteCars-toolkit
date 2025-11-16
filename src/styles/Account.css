@@ -1,0 +1,101 @@
+/* Account.css - with Requests UI */
+
+.account-page {
+  background: #f5f6f8;
+  min-height: calc(100vh - 140px);
+  padding: 26px 14px;
+  font-family: "Poppins", Arial, sans-serif;
+  color: #222;
+}
+
+.account-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Card layout */
+.account-card {
+  display: flex;
+  gap: 18px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(12,20,40,0.06);
+  overflow: hidden;
+}
+
+/* LEFT column */
+.account-left {
+  width: 340px;
+  padding: 20px;
+  background: linear-gradient(180deg,#fff,#fbfbfb);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-right: 1px solid #f0f0f0;
+}
+
+.avatar-wrap { display:flex; flex-direction:column; align-items:center; gap:8px; }
+.avatar { width:120px; height:120px; border-radius:999px; object-fit:cover; box-shadow:0 8px 20px rgba(0,0,0,0.12); border:4px solid #fff; }
+.avatar-edit-hint { font-size:12px; color:#777; }
+
+.user-name { margin:0; font-size:20px; color:#111; text-align:center; }
+.user-role { text-align:center; color:#ff9800; font-weight:700; margin-top:-6px; }
+
+.contact-row, .meta-row { display:flex; justify-content:space-between; gap:8px; margin-top:10px; }
+.muted { color:#6c6c6c; font-size:14px; margin-top:6px; }
+
+.bio-box { background:#fff; padding:10px; border-radius:8px; margin-top:6px; box-shadow:inset 0 -1px 0 rgba(0,0,0,0.02); }
+
+.actions { display:flex; gap:10px; justify-content:center; margin-top:6px; }
+.btn-secondary, .btn-primary, .btn-ghost { border-radius:12px; padding:8px 14px; cursor:pointer; font-weight:700; }
+.btn-secondary { background:#ff9800; color:#fff; border:none; box-shadow:0 6px 18px rgba(255,152,0,0.18); }
+.btn-ghost { background:transparent; border:1px solid #ddd; color:#333; }
+.btn-primary { background:#111; color:#fff; border:none; padding:8px 16px; border-radius:10px; }
+
+/* RIGHT column */
+.account-right { flex:1; padding:20px; }
+
+/* Overview grid */
+.overview-grid { display:grid; grid-template-columns: repeat(2,1fr); gap:12px; margin-top:12px; }
+.overview-item label { font-size:13px; color:#777; display:block; margin-bottom:6px; }
+.overview-item .value { font-weight:700; color:#111; }
+
+/* Form */
+.form-panel { background:#fff; padding:18px; border-radius:10px; box-shadow:0 6px 18px rgba(12,20,40,0.04); }
+.form-row { margin-bottom:12px; display:flex; flex-direction:column; gap:6px; }
+.form-row input, .form-row textarea { padding:10px 12px; border-radius:10px; border:1px solid #e6e6e6; outline:none; font-size:14px; }
+.form-row textarea { min-height:92px; resize:vertical; }
+.form-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:8px; }
+
+/* ========== Requests section ========== */
+.requests-section { margin-top:20px; }
+.requests-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:12px; }
+.requests-actions { display:flex; gap:8px; }
+.requests-list { display:flex; flex-direction:column; gap:10px; }
+
+/* each request row */
+.request-row { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px; border-radius:10px; background:#fff; box-shadow:0 6px 18px rgba(0,0,0,0.04); }
+.request-row.resolved { opacity:0.65; }
+.req-left { flex:1; display:flex; flex-direction:column; gap:4px; }
+.req-type { font-weight:800; color:#ff8c00; }
+.req-meta { color:#666; font-size:13px; }
+.req-by { color:#444; font-size:13px; }
+.req-actions { display:flex; gap:8px; align-items:center; }
+
+/* small buttons */
+.btn-small { padding:6px 10px; border-radius:8px; background:#f0f0f0; border:1px solid #e0e0e0; cursor:pointer; font-weight:700; }
+.btn-small.danger { background:#ffe9e9; border-color:#ffbcbc; color:#b72b2b; }
+
+/* Selected request panel */
+.request-panel { margin-top:14px; background:#fff; padding:12px; border-radius:10px; box-shadow:0 8px 20px rgba(0,0,0,0.06); }
+.rp-header { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:8px; }
+.rp-body { display:flex; flex-direction:column; gap:6px; }
+.rp-actions { margin-top:8px; display:flex; gap:8px; }
+
+/* responsive */
+@media (max-width: 900px) {
+  .account-card { flex-direction:column; }
+  .account-left { width:100%; border-right:none; border-bottom:1px solid #f0f0f0; }
+  .overview-grid { grid-template-columns: 1fr; }
+  .account-right { padding:14px; }
+}

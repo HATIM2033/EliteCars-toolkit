@@ -1,0 +1,236 @@
+/* styles-viewdetails.css
+   Styles for ViewDetails page to match your screenshot.
+   Paste this file into src/ and import it in ViewDetails.js
+*/
+
+:root{
+  --bg-page: #8f8f8f;        /* page background grey (outer) */
+  --card-bg: #e9e9e9;        /* light card background */
+  --muted: #b5b5b5;          /* muted text */
+  --accent: #ffb200;         /* orange accent used for buttons */
+  --accent-strong: #ff9800;
+  --dark: #333;
+}
+
+/* page background */
+.vd-page {
+  background: var(--bg-page);
+  min-height: 100vh;
+  padding: 18px 0 40px;
+  color: var(--dark);
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+/* central container */
+.vd-container {
+  max-width: 980px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 18px;
+  align-items: start;
+  padding: 0 14px;
+}
+
+/* LEFT column: gallery + basic */
+.vd-left {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* gallery card */
+.vd-gallery {
+  background: var(--card-bg);
+  padding: 14px;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.14);
+}
+
+/* main image */
+.vd-main-image {
+  background: #dcdcdc;
+  border-radius: 10px;
+  overflow: hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.vd-main-image img {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  display: block;
+}
+
+/* thumbnails row */
+.vd-thumbs {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+}
+.vd-thumb {
+  width: 56px;
+  height: 44px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: inset 0 -2px 0 rgba(0,0,0,0.04);
+  cursor: pointer;
+}
+.vd-thumb img {
+  width: 100%; height:100%; object-fit:cover;
+}
+
+/* basic info card under image */
+.vd-basic {
+  background: var(--card-bg);
+  padding: 12px 14px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+/* title + small year tag */
+.vd-title { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+.vd-year {
+  color: #e39b00;
+  font-weight:700;
+  background: rgba(255,185,0,0.08);
+  padding:6px 10px;
+  border-radius:10px;
+  font-size:13px;
+}
+.vd-name { margin:0; font-size:18px; color: #333; }
+
+/* location + price row */
+.vd-row { display:flex; justify-content:space-between; align-items:center; margin-top:8px; }
+.vd-location { color: var(--muted); font-weight:700; display:flex; align-items:center; gap:8px; }
+.vd-price { color: #111; font-weight:800; font-size:20px; }
+
+/* badges */
+.vd-badges { margin-top:12px; display:flex; gap:10px; flex-wrap:wrap; }
+.badge {
+  background: #dcdcdc;
+  padding:8px 12px;
+  border-radius: 14px;
+  font-weight:700;
+  font-size:13px;
+  color:#333;
+  box-shadow: inset 0 -2px 0 rgba(0,0,0,0.03);
+}
+
+/* RIGHT column - features + booking */
+.vd-right {
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+/* features grid (4 boxes) */
+.vd-features-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.feature-box {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 12px;
+  min-height: 140px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.10);
+}
+.feature-box h4 {
+  margin: 0 0 8px 0;
+  color: var(--accent-strong);
+  font-size: 15px;
+}
+.feature-box ul {
+  margin: 0; padding-left: 16px; color: #333; font-size: 13px;
+}
+.feature-box li { margin-bottom:6px; }
+
+/* booking block at bottom of right column */
+.vd-booking {
+  background: var(--card-bg);
+  padding: 12px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.10);
+}
+
+/* two outline buttons row */
+.booking-row {
+  display:flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.btn-outline {
+  flex:1;
+  border-radius: 8px;
+  padding: 10px 12px;
+  border: 2px solid var(--accent);
+  background: #fff;
+  font-weight:700;
+  cursor:pointer;
+  color: #000;
+  transition: transform .12s ease;
+}
+.btn-outline:hover { transform: translateY(-2px); }
+
+/* message + send */
+.booking-form {
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+.booking-form input[type="text"]{
+  flex:1;
+  padding:10px 12px;
+  border-radius:8px;
+  border: 2px solid rgba(0,0,0,0.06);
+  outline:none;
+}
+.btn-send {
+  background: var(--accent-strong);
+  color:#fff;
+  border: none;
+  padding:10px 14px;
+  border-radius:8px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+/* footer strip */
+.vd-footer {
+  max-width: 980px;
+  margin: 18px auto 0;
+  display:flex;
+  gap:20px;
+  background: #4a4a4a;
+  color: #fff;
+  padding: 18px;
+  border-radius: 10px;
+  align-items:flex-start;
+}
+.vd-footer img { width:84px; margin-bottom:6px; }
+.vd-footer-center, .vd-footer-right { flex:1; }
+.vd-footer-right iframe { width:100%; height:120px; border:0; border-radius:8px; }
+
+/* responsive */
+@media (max-width: 980px) {
+  .vd-container { grid-template-columns: 1fr; padding: 0 12px; }
+  .vd-right { order: 2; }
+  .vd-left { order: 1; }
+  .vd-main-image img { height: 260px; }
+  .vd-features-grid { grid-template-columns: 1fr 1fr; }
+  .vd-footer { flex-direction: column; }
+}
+@media (max-width: 480px) {
+  .vd-main-image img { height:180px; }
+  .vd-thumbs { gap:6px; }
+  .vd-thumb { width:44px; height:34px; }
+  .vd-features-grid { grid-template-columns: 1fr; }
+  .booking-row { flex-direction: column; }
+  .btn-outline { width:100%; }
+  .booking-form { flex-direction: column; }
+  .booking-form input { width:100%; }
+}
